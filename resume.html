@@ -120,6 +120,7 @@ body {
 
 .profile-photo {
   position: absolute;
+  z-index: 1;
   top: 15mm;
   left: 50%;
   transform: translateX(-50%);
@@ -135,9 +136,14 @@ body {
 /* SIDEBAR CONTENT */
 
 .sidebar-section {
+  position: relative;
+  z-index: 2;
   margin-bottom: 5mm;
 }
 
+.sidebar-section:first-child {
+  margin-top: 55mm;
+}
 .sidebar-section h2 {
   margin: 0 0 2mm;
   padding-bottom: 1.5mm;
@@ -706,9 +712,7 @@ a {
         <li>Mobile Application Development</li>
       </ul>
 
-      <p style="margin-top: 3mm;">
-        <strong>Tools &amp; Platforms</strong>
-      </p>
+
 
       <ul>
         <li>Visual Studio Code</li>
