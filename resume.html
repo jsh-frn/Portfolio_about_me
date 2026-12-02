@@ -3,15 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joshua Frian D. Empestan | Resume</title>
 
 <style>
 :root {
-  --navy: #173650;
-  --ink: #26323a;
-  --muted: #586873;
-  --line: #c8d0d5;
+  --navy: #26364d;
+  --navy-light: #34465f;
+  --sidebar: #e7e7e7;
+  --white: #ffffff;
+  --ink: #30343b;
+  --muted: #626a73;
+  --line: #aeb6bf;
 }
 
 * {
@@ -25,208 +28,314 @@ html {
 
 body {
   margin: 0;
-  background: #edf0f2;
+  padding: 0;
+  background: #e9ebee;
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* PRINT AND NAVIGATION BUTTONS */
+/* PRINT CONTROLS */
 
 .toolbar {
   max-width: 210mm;
-  margin: 14px auto 10px;
+  margin: 15px auto;
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  padding: 0 10px;
+  gap: 10px;
 }
 
 .toolbar button,
 .toolbar a {
-  font: 600 13px Arial, sans-serif;
-  padding: 9px 13px;
+  padding: 10px 16px;
   border: 1px solid var(--navy);
   border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
   text-decoration: none;
   cursor: pointer;
 }
 
 .toolbar button {
-  color: #fff;
   background: var(--navy);
+  color: white;
 }
 
 .toolbar a {
+  background: white;
   color: var(--navy);
-  background: #fff;
 }
 
 /* RESUME PAGE */
 
 .resume {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34% 66%;
   width: 210mm;
   min-height: 297mm;
-  margin: 0 auto 24px;
-  padding: 12mm 13mm;
-  background: #fff;
+  margin: 0 auto 25px;
+  background: white;
+  overflow: hidden;
   box-shadow: 0 3px 18px #0002;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+  position: relative;
+  z-index: 1;
+  min-height: 297mm;
+  padding: 51mm 8mm 12mm;
+  background: var(--sidebar);
+}
+
+.profile-photo {
+  position: absolute;
+  z-index: 5;
+  top: 18mm;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 39mm;
+  height: 39mm;
+  border: 3px solid white;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  background: white;
 }
 
 /* HEADER */
 
-.header {
-  display: grid;
-  grid-template-columns: 31mm 1fr;
-  gap: 7mm;
-  align-items: center;
-  padding-bottom: 6mm;
-  border-bottom: 1.5px solid var(--line);
+.main-header {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 34%;
+  width: 66%;
+  height: 43mm;
+  padding: 12mm 9mm 5mm 17mm;
+  background: var(--navy);
+  color: white;
 }
 
-.photo {
-  width: 31mm;
-  height: 37mm;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-h1 {
+.main-header h1 {
   margin: 0 0 2mm;
+  font-size: 21pt;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -.4px;
+}
+
+.main-header .subtitle {
+  margin: 0;
+  font-size: 9pt;
+  font-weight: bold;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #e5e9ef;
+}
+
+/* SIDEBAR SECTIONS */
+
+.sidebar-section {
+  margin-bottom: 6mm;
+}
+
+.sidebar-section h2 {
+  margin: 0 0 2.5mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 1px solid #8c9298;
   color: var(--navy);
-  font-size: 22pt;
-  line-height: 1.08;
-  letter-spacing: -.35px;
+  font-size: 10pt;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
-.role {
-  margin: 0 0 3mm;
-  color: var(--muted);
-  font-size: 9pt;
-  font-weight: 700;
+.sidebar-section p,
+.sidebar-section li {
+  font-size: 7.5pt;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
-.contacts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.4mm 5mm;
-  font-size: 8pt;
-  line-height: 1.35;
+.sidebar-section p {
+  margin: 0 0 1.8mm;
 }
 
-.online {
-  margin-top: 2.5mm;
-  font-size: 7.8pt;
+.sidebar-section ul {
+  margin: 0;
+  padding-left: 4mm;
+}
+
+.sidebar-section li {
+  margin-bottom: 1.1mm;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 2mm;
+  margin-bottom: 2.5mm;
+  font-size: 7.3pt;
   line-height: 1.4;
-  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
-a {
+.contact-icon {
+  flex-shrink: 0;
+  width: 4mm;
+  color: var(--navy);
+  font-weight: bold;
+}
+
+.contact-item a {
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.online a {
+.certification {
+  margin-bottom: 3mm;
+}
+
+.certification strong {
+  display: block;
+  font-size: 7.5pt;
+  line-height: 1.3;
+}
+
+.certification span {
+  display: block;
+  margin-top: .5mm;
+  color: var(--muted);
+  font-size: 7pt;
+  line-height: 1.3;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 49mm 9mm 12mm 12mm;
+  background: white;
+}
+
+/* TIMELINE */
+
+.timeline-section {
+  position: relative;
+  margin-bottom: 5mm;
+  padding-left: 10mm;
+}
+
+.timeline-section::before {
+  content: "";
+  position: absolute;
+  top: 8mm;
+  bottom: -5mm;
+  left: 2.5mm;
+  width: 1px;
+  background: #aeb6bf;
+}
+
+.timeline-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.5mm;
+  height: 5.5mm;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 8pt;
+  font-weight: bold;
+}
+
+.timeline-section h2 {
+  margin: 0 0 2.5mm;
+  padding-bottom: 1.7mm;
+  border-bottom: 1px solid #8c969f;
   color: var(--navy);
-}
-
-/* TWO-COLUMN LAYOUT */
-
-.columns {
-  display: grid;
-  grid-template-columns: 35% 65%;
-  margin-top: 5.5mm;
-}
-
-aside {
-  padding-right: 5.5mm;
-  border-right: 1px solid var(--line);
-}
-
-main {
-  padding-left: 5.5mm;
-}
-
-/* SECTIONS */
-
-section {
-  margin: 0 0 4.2mm;
-  break-inside: avoid;
-}
-
-h2 {
-  margin: 0 0 2mm;
-  padding-bottom: 1.2mm;
-  border-bottom: 1px solid var(--line);
-  color: var(--navy);
-  font-size: 9.5pt;
-  letter-spacing: .45px;
+  font-size: 10.5pt;
+  letter-spacing: .8px;
   text-transform: uppercase;
 }
 
-h3 {
-  margin: 0 0 .7mm;
-  font-size: 8.4pt;
-  line-height: 1.2;
-}
+/* PROFILE */
 
-p,
-li {
-  margin: 0;
+.profile-text {
   font-size: 8pt;
-  line-height: 1.34;
+  line-height: 1.5;
+  text-align: justify;
 }
 
-.meta {
-  margin: 0 0 1mm;
-  color: var(--muted);
-  font-size: 7.6pt;
-  line-height: 1.3;
-}
+/* PROJECTS AND EDUCATION */
 
 .entry {
-  margin: 0 0 2.7mm;
+  position: relative;
+  margin-bottom: 3.5mm;
   break-inside: avoid;
 }
 
-ul {
-  margin: 1mm 0 0 3.4mm;
+.entry h3 {
+  margin: 0 0 1mm;
+  font-size: 8.5pt;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.entry .meta {
+  margin-bottom: 1.5mm;
+  color: var(--muted);
+  font-size: 7.3pt;
+  line-height: 1.35;
+}
+
+.entry p,
+.entry li {
+  font-size: 7.6pt;
+  line-height: 1.4;
+}
+
+.entry ul {
+  margin: 1mm 0 0 4mm;
   padding: 0;
 }
 
-li {
-  margin: 0 0 .65mm;
-  padding-left: .3mm;
+.entry li {
+  margin-bottom: 1mm;
 }
 
-/* SKILLS */
-
-.skill-group {
-  margin-bottom: 1.8mm;
+.project-link {
+  margin-top: 1.5mm;
+  color: var(--navy);
+  font-size: 7.2pt !important;
+  overflow-wrap: anywhere;
 }
 
-.skill-group strong {
-  display: block;
-  margin-bottom: .5mm;
-  font-size: 8pt;
+.education-entry {
+  margin-bottom: 3mm;
 }
 
-/* PROFESSIONAL SUMMARY */
-
-.about {
-  font-size: 8.2pt;
-  line-height: 1.42;
+.education-entry h3 {
+  font-size: 8.3pt;
 }
 
-/* PROJECT LINKS */
+.education-entry p {
+  margin-top: .7mm;
+  font-size: 7.6pt;
+  line-height: 1.35;
+}
 
-.project-links {
-  margin-top: 1mm;
+.small-note {
   color: var(--muted);
-  font-size: 7.5pt;
-  line-height: 1.3;
+  font-size: 7.2pt !important;
 }
 
 /* PRINT SETTINGS */
@@ -238,7 +347,7 @@ li {
 
 @media print {
   body {
-    background: #fff;
+    background: white;
   }
 
   .toolbar {
@@ -249,8 +358,13 @@ li {
     width: 210mm;
     min-height: 297mm;
     margin: 0;
-    padding: 11mm 12mm;
     box-shadow: none;
+    overflow: visible;
+  }
+
+  .sidebar,
+  .main-content {
+    min-height: 297mm;
   }
 
   a {
@@ -258,8 +372,9 @@ li {
     text-decoration: none;
   }
 
-  section,
-  .entry {
+  .timeline-section,
+  .entry,
+  .certification {
     break-inside: avoid;
   }
 }
@@ -268,60 +383,76 @@ li {
 
 @media screen and (max-width: 760px) {
   .resume {
+    display: block;
     width: 100%;
     min-height: 0;
-    padding: 22px 18px;
+    overflow: hidden;
   }
 
-  .header {
-    grid-template-columns: 92px 1fr;
-    gap: 14px;
+  .main-header {
+    position: relative;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 145px;
+    padding: 28px 20px 25px 135px;
   }
 
-  .photo {
-    width: 92px;
-    height: 112px;
+  .main-header h1 {
+    font-size: 21px;
   }
 
-  h1 {
-    font-size: 19px;
+  .main-header .subtitle {
+    font-size: 10px;
   }
 
-  .contacts {
-    grid-template-columns: 1fr;
+  .profile-photo {
+    top: 28px;
+    left: 70px;
+    width: 100px;
+    height: 100px;
   }
 
-  .columns {
-    grid-template-columns: 1fr;
+  .sidebar {
+    min-height: 0;
+    padding: 35px 22px 15px;
   }
 
-  aside {
-    padding: 0 0 12px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  .main-content {
+    min-height: 0;
+    padding: 25px 20px;
   }
 
-  main {
-    padding: 12px 0 0;
-  }
-
-  p,
-  li {
-    font-size: 12px;
-  }
-
-  h2 {
+  .sidebar-section h2,
+  .timeline-section h2 {
     font-size: 13px;
   }
 
-  h3 {
+  .sidebar-section p,
+  .sidebar-section li,
+  .contact-item,
+  .entry p,
+  .entry li,
+  .profile-text {
     font-size: 12px;
   }
 
-  .meta,
-  .online,
-  .project-links {
-    font-size: 11px;
+  .entry h3 {
+    font-size: 13px;
+  }
+
+  .timeline-section {
+    padding-left: 30px;
+  }
+
+  .timeline-section::before {
+    left: 8px;
+  }
+
+  .timeline-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
   }
 }
 </style>
@@ -329,458 +460,371 @@ li {
 
 <body>
 
-<!-- PRINT BUTTONS -->
+<!-- PRINT CONTROLS -->
 
 <div class="toolbar">
-  <button type="button" onclick="window.print()">
+  <button onclick="window.print()" type="button">
     Print / Save as PDF
   </button>
 
-  <a href="index.html">Back to Portfolio</a>
+  <a href="index.html">
+    Back to Portfolio
+  </a>
 </div>
 
-<!-- RESUME CONTENT -->
+<!-- RESUME -->
 
 <article class="resume">
 
   <!-- HEADER -->
 
-  <header class="header">
+  <header class="main-header">
+    <h1>Joshua Frian D. Empestan</h1>
 
-    <img
-      class="photo"
-      src="assets/images/Profile.png"
-      alt="Professional profile photo"
-    >
-
-    <div>
-
-      <h1>Joshua Frian D. Empestan</h1>
-
-      <p class="role">
-        Information Technology Student | Aspiring IT Professional
-      </p>
-
-      <div class="contacts">
-
-        <div>Phone: 09477860753</div>
-
-        <div>
-          Email: empestanjoshuafrian16@gmail.com
-        </div>
-
-        <div>
-          Location: Angeles City, Pampanga
-        </div>
-
-        <div>
-          GitHub: github.com/jsh-frn
-        </div>
-
-      </div>
-
-      <div class="online">
-
-        <div>
-          LinkedIn:
-          linkedin.com/in/empestan-joshua-frian-d
-        </div>
-
-        <div>
-          Portfolio:
-          joshua-it-portfolio.vercel.app
-        </div>
-
-      </div>
-
-    </div>
-
+    <p class="subtitle">
+      Information Technology Student | Aspiring IT Professional
+    </p>
   </header>
 
-  <!-- MAIN CONTENT -->
-
-  <div class="columns">
-
-    <!-- LEFT COLUMN -->
-
-    <aside>
-
-      <!-- EDUCATION -->
-
-      <section>
-
-        <h2>Education</h2>
-
-        <div class="entry">
-
-          <h3>
-            Bachelor of Science in Information Technology
-          </h3>
-
-          <p class="meta">
-            Systemes Plus College Foundation
-          </p>
-
-          <p>
-            Specialization: Mobile Development
-          </p>
-
-          <p class="meta">
-            Expected Graduation: 2027
-          </p>
-
-        </div>
-
-        <div class="entry">
-
-          <h3>Senior High School — TVL-ICT</h3>
-
-          <p class="meta">
-            Systemes Plus College Foundation
-          </p>
-
-          <p class="meta">
-            Graduated: 2023
-          </p>
-
-        </div>
-
-      </section>
-
-      <!-- TECHNICAL SKILLS -->
-
-      <section>
-
-        <h2>Technical Skills</h2>
-
-        <div class="skill-group">
-
-          <strong>Programming &amp; Web</strong>
-
-          <p>
-            HTML, CSS, JavaScript, PHP
-          </p>
-
-        </div>
-
-        <div class="skill-group">
-
-          <strong>Database &amp; Backend</strong>
-
-          <p>
-            MySQL, Firebase, Cloud Firestore,
-            Backend Development
-          </p>
-
-        </div>
-
-        <div class="skill-group">
-
-          <strong>Mobile Development</strong>
-
-          <p>
-            Flutter, Mobile Application Development
-          </p>
-
-        </div>
-
-        <div class="skill-group">
-
-          <strong>Tools &amp; Platforms</strong>
-
-          <p>
-            Visual Studio Code, Git, GitHub,
-            Unity, Figma
-          </p>
-
-        </div>
-
-        <div class="skill-group">
-
-          <strong>Other</strong>
-
-          <p>
-            UI Testing, Video Editing
-          </p>
-
-        </div>
-
-      </section>
-
-      <!-- CERTIFICATIONS -->
-
-      <section>
-
-        <h2>Certifications</h2>
-
-        <div class="entry">
-
-          <h3>Linux Essentials</h3>
-
-          <p class="meta">
-            Cisco · April 19, 2026
-          </p>
-
-          <p class="project-links">
-            Credential:
-            credly.com/badges/2d6c657c-179a-4a64-83f3-ca70cf2a73c8
-          </p>
-
-        </div>
-
-        <div class="entry">
-
-          <h3>IT Specialist — HTML and CSS</h3>
-
-          <p class="meta">
-            Certiport · November 18, 2025
-          </p>
-
-          <p class="project-links">
-            Credential:
-            credly.com/badges/d98280ca-0c07-45a2-8b31-d63e60e43e3c
-          </p>
-
-        </div>
-
-        <div class="entry">
-
-          <h3>CCNA: Introduction to Networks</h3>
-
-          <p class="meta">
-            Cisco · July 3, 2025
-          </p>
-
-          <p class="project-links">
-            Credential:
-            credly.com/badges/3b426320-e349-417c-a9f1-eb7ad03ce38a
-          </p>
-
-        </div>
-
-      </section>
-
-      <!-- LANGUAGES -->
-
-      <section>
-
-        <h2>Languages</h2>
-
-        <p>Filipino · English</p>
-
-      </section>
-
-      <!-- PROFESSIONAL SKILLS -->
-
-      <section>
-
-        <h2>Professional Skills</h2>
-
-        <ul>
-          <li>Teamwork and collaboration</li>
-          <li>Adaptability</li>
-          <li>Willingness to learn</li>
-          <li>Problem-solving</li>
-        </ul>
-
-      </section>
-
-    </aside>
-
-    <!-- RIGHT COLUMN -->
-
-    <main>
-
-      <!-- PROFESSIONAL SUMMARY -->
-
-      <section>
-
-        <h2>Professional Summary</h2>
-
-        <p class="about">
-
-          Information Technology student specializing in
-          Mobile Development at Systemes Plus College Foundation.
-          Has developed academic and personal projects involving
-          mobile and web applications, backend services, database
-          management, and interface testing. Familiar with HTML,
-          CSS, JavaScript, PHP, Flutter, MySQL, and Firebase.
-          Adaptable, collaborative, and motivated to apply
-          technical knowledge, continue learning, and contribute
-          to technology-focused teams.
-
+  <!-- LEFT SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <img
+      src="assets/images/Profile.png"
+      alt="Joshua Frian D. Empestan"
+      class="profile-photo"
+    >
+
+    <!-- CONTACT -->
+
+    <section class="sidebar-section">
+      <h2>Contact</h2>
+
+      <div class="contact-item">
+        <span class="contact-icon">☎</span>
+        <span>09477860753</span>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">✉</span>
+        <span>empestanjoshuafrian16@gmail.com</span>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">⌖</span>
+        <span>Angeles City, Pampanga, Philippines</span>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">GH</span>
+        <span>github.com/jsh-frn</span>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">in</span>
+        <span>linkedin.com/in/empestan-joshua-frian-d</span>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">W</span>
+        <span>joshua-it-portfolio.vercel.app</span>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+
+    <section class="sidebar-section">
+      <h2>Technical Skills</h2>
+
+      <p><strong>Programming &amp; Web</strong></p>
+      <ul>
+        <li>HTML and CSS</li>
+        <li>JavaScript</li>
+        <li>PHP</li>
+      </ul>
+
+      <p style="margin-top: 3mm;">
+        <strong>Database &amp; Backend</strong>
+      </p>
+      <ul>
+        <li>MySQL</li>
+        <li>Firebase</li>
+        <li>Cloud Firestore</li>
+        <li>Backend Development</li>
+      </ul>
+
+      <p style="margin-top: 3mm;">
+        <strong>Mobile Development</strong>
+      </p>
+      <ul>
+        <li>Flutter</li>
+        <li>Mobile Application Development</li>
+      </ul>
+
+      <p style="margin-top: 3mm;">
+        <strong>Tools &amp; Platforms</strong>
+      </p>
+      <ul>
+        <li>Visual Studio Code</li>
+        <li>Git and GitHub</li>
+        <li>Unity</li>
+        <li>Figma</li>
+      </ul>
+
+      <p style="margin-top: 3mm;">
+        <strong>Other Skills</strong>
+      </p>
+      <ul>
+        <li>UI Testing</li>
+        <li>Video Editing</li>
+      </ul>
+    </section>
+
+    <!-- LANGUAGES -->
+
+    <section class="sidebar-section">
+      <h2>Languages</h2>
+      <ul>
+        <li>Filipino</li>
+        <li>English</li>
+      </ul>
+    </section>
+
+    <!-- PROFESSIONAL SKILLS -->
+
+    <section class="sidebar-section">
+      <h2>Professional Skills</h2>
+      <ul>
+        <li>Teamwork and Collaboration</li>
+        <li>Adaptability</li>
+        <li>Willingness to Learn</li>
+        <li>Problem-Solving</li>
+      </ul>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <section class="sidebar-section">
+      <h2>Certifications</h2>
+
+      <div class="certification">
+        <strong>Linux Essentials</strong>
+        <span>Cisco · April 19, 2026</span>
+        <span>Credly credential available online</span>
+      </div>
+
+      <div class="certification">
+        <strong>IT Specialist — HTML and CSS</strong>
+        <span>Certiport · November 18, 2025</span>
+        <span>Credly credential available online</span>
+      </div>
+
+      <div class="certification">
+        <strong>CCNA: Introduction to Networks</strong>
+        <span>Cisco · July 3, 2025</span>
+        <span>Credly credential available online</span>
+      </div>
+    </section>
+
+  </aside>
+
+  <!-- RIGHT MAIN CONTENT -->
+
+  <main class="main-content">
+
+    <!-- PROFILE -->
+
+    <section class="timeline-section">
+      <div class="timeline-icon">●</div>
+
+      <h2>Profile</h2>
+
+      <p class="profile-text">
+        Information Technology student specializing in
+        Mobile Development at Systemes Plus College Foundation.
+        Has developed academic and personal projects involving
+        mobile and web applications, backend services, database
+        management, and interface testing. Familiar with HTML,
+        CSS, JavaScript, PHP, Flutter, MySQL, and Firebase.
+        Adaptable, collaborative, and motivated to apply
+        technical knowledge, continue learning, and contribute
+        to technology-focused teams.
+      </p>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="timeline-section">
+      <div class="timeline-icon">▣</div>
+
+      <h2>Projects</h2>
+
+      <!-- SALWANA APP PROJECT -->
+
+      <div class="entry">
+        <h3>Salwana — App Project</h3>
+
+        <p class="meta">
+          2026 | Personal App Project | Flutter and Firebase
         </p>
 
-      </section>
-
-      <!-- PROJECTS -->
-
-      <section>
-
-        <h2>Projects</h2>
-
-        <!-- SALWANA APP PROJECT -->
-
-        <div class="entry">
-
-          <h3>
-            Salwana — App Project
-          </h3>
-
-          <p class="meta">
-            2026 · Personal App Project · Flutter and Firebase
-          </p>
-
-          <ul>
-
-            <li>
-              Developed an inventory management and online
-              marketplace application for merchants.
-            </li>
-
-            <li>
-              Worked on consumer, merchant, supplier,
-              and administrator workflows.
-            </li>
-
-            <li>
-              Implemented features for product catalogs,
-              inventory, orders, reservations, notifications,
-              dashboards, reports, and barcode/QR scanning.
-            </li>
-
-            <li>
-              Used Firebase Authentication, Cloud Firestore,
-              Storage, Cloud Functions, and Cloud Messaging.
-            </li>
-
-          </ul>
-
-          <p class="project-links">
-            Demo: salwana-web.onrender.com
-            · Source: github.com/JoshuaFrianEmpestan/SalwanaApp
-          </p>
-
-        </div>
-
-        <!-- TRANSYNC PROJECT -->
-
-        <div class="entry">
-
-          <h3>
-            TranSync — Academic Capstone Project
-          </h3>
-
-          <p class="meta">
-            2026 · Team Project · Backend Developer and UI Tester
-          </p>
-
-          <ul>
-
-            <li>
-              Contributed to a smart transportation platform
-              for Pampanga commuters, supporting jeepney,
-              UV Express, and bus travel.
-            </li>
-
-            <li>
-              Worked on backend development and interface
-              testing for route information, real-time tracking,
-              digital fare management, and vehicle booking features.
-            </li>
-
-          </ul>
-
-          <p class="project-links">
-            Project Site: transync.infinityfreeapp.com
-          </p>
-
-        </div>
-
-        <!-- PORTFOLIO WEBSITE PROJECT -->
-
-        <div class="entry">
-
-          <h3>
-            Personal Portfolio Website
-          </h3>
-
-          <p class="meta">
-            Personal Web Development Project
-          </p>
-
-          <ul>
-
-            <li>
-              Designed and developed a personal portfolio
-              website to present academic background,
-              technical skills, certifications, and projects.
-            </li>
-
-            <li>
-              Organized project information and professional
-              details into a structured and accessible website.
-            </li>
-
-            <li>
-              Created an online platform to showcase
-              development work and provide access to
-              project demonstrations and source repositories.
-            </li>
-
-          </ul>
-
-          <p class="project-links">
-            Website: joshua-it-portfolio.vercel.app
-          </p>
-
-        </div>
-
-        <!-- LAKBAYPAMPANGA PROJECT -->
-
-        <div class="entry">
-
-          <h3>
-            LakbayPampanga — Mobile UI/UX Prototype
-          </h3>
-
-          <p class="meta">
-            Figma · Academic / Design Project
-          </p>
-
-          <p>
-            Created a mobile application design concept
-            intended to help first-time commuters in
-            Mabalacat City.
-          </p>
-
-        </div>
-
-      </section>
-
-      <!-- ADDITIONAL TRAINING -->
-
-      <section>
-
-        <h2>Additional Training</h2>
-
         <ul>
-
           <li>
-            Building Functional Prototype Using Node.js
+            Developed an inventory management and online
+            marketplace application for merchants.
           </li>
 
           <li>
-            Cybersecurity
+            Worked on consumer, merchant, supplier, and
+            administrator workflows.
           </li>
 
+          <li>
+            Implemented product catalogs, inventory,
+            orders, reservations, notifications, dashboards,
+            reports, and barcode/QR scanning.
+          </li>
+
+          <li>
+            Used Firebase Authentication, Cloud Firestore,
+            Storage, Cloud Functions, and Cloud Messaging.
+          </li>
         </ul>
 
-      </section>
+        <p class="project-link">
+          Demo: salwana-web.onrender.com
+        </p>
 
-    </main>
+        <p class="project-link">
+          Source: github.com/JoshuaFrianEmpestan/SalwanaApp
+        </p>
+      </div>
 
-  </div>
+      <!-- TRANSYNC -->
+
+      <div class="entry">
+        <h3>TranSync — Academic Capstone Project</h3>
+
+        <p class="meta">
+          2026 | Team Project | Backend Developer and UI Tester
+        </p>
+
+        <ul>
+          <li>
+            Contributed to a smart transportation platform
+            for Pampanga commuters, supporting jeepney,
+            UV Express, and bus travel.
+          </li>
+
+          <li>
+            Worked on backend development and interface
+            testing for route information, real-time tracking,
+            digital fare management, and vehicle booking.
+          </li>
+        </ul>
+
+        <p class="project-link">
+          Project Site: transync.infinityfreeapp.com
+        </p>
+      </div>
+
+      <!-- PORTFOLIO WEBSITE -->
+
+      <div class="entry">
+        <h3>Personal Portfolio Website</h3>
+
+        <p class="meta">
+          Personal Web Development Project
+        </p>
+
+        <ul>
+          <li>
+            Designed and developed a personal website
+            showcasing academic background, technical skills,
+            certifications, and development projects.
+          </li>
+
+          <li>
+            Organized project information and professional
+            details into a structured online portfolio.
+          </li>
+
+          <li>
+            Provided access to project demonstrations,
+            source repositories, and professional information.
+          </li>
+        </ul>
+
+        <p class="project-link">
+          Website: joshua-it-portfolio.vercel.app
+        </p>
+      </div>
+
+      <!-- LAKBAYPAMPANGA -->
+
+      <div class="entry">
+        <h3>LakbayPampanga — Mobile UI/UX Prototype</h3>
+
+        <p class="meta">
+          Figma | Academic / Design Project
+        </p>
+
+        <p>
+          Created a mobile application design concept
+          intended to help first-time commuters in
+          Mabalacat City.
+        </p>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section class="timeline-section">
+      <div class="timeline-icon">▤</div>
+
+      <h2>Education</h2>
+
+      <div class="education-entry">
+        <h3>
+          Bachelor of Science in Information Technology
+        </h3>
+
+        <p>Systemes Plus College Foundation</p>
+        <p>Specialization: Mobile Development</p>
+
+        <p class="small-note">
+          Expected Graduation: 2027
+        </p>
+      </div>
+
+      <div class="education-entry">
+        <h3>Senior High School — TVL-ICT</h3>
+
+        <p>Systemes Plus College Foundation</p>
+
+        <p class="small-note">
+          Graduated: 2023
+        </p>
+      </div>
+    </section>
+
+    <!-- ADDITIONAL TRAINING -->
+
+    <section class="timeline-section">
+      <div class="timeline-icon">✓</div>
+
+      <h2>Additional Training</h2>
+
+      <div class="entry">
+        <ul>
+          <li>Building Functional Prototype Using Node.js</li>
+          <li>Cybersecurity</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
 
 </article>
 
