@@ -91,7 +91,7 @@ body {
 
 .profile-photo {
   position: absolute;
-  z-index: 5;
+  z-index: 1;
   top: 18mm;
   left: 50%;
   transform: translateX(-50%);
@@ -138,8 +138,13 @@ body {
 /* SIDEBAR SECTIONS */
 
 .sidebar-section {
+  position: relative;
+  z-index: 2;
   margin-bottom: 6mm;
 }
+  .sidebar-section:first-child {
+    margin-top: 60mm;
+  }
 
 .sidebar-section h2 {
   margin: 0 0 2.5mm;
